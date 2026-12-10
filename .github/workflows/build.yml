@@ -1,0 +1,25 @@
+name: Build Solution
+
+on:
+  push:
+    branches:
+      - '2026'
+      - '2025'
+  pull_request:
+    branches:
+      - '2026'
+      - '2025'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore NuGet packages
+        run: dotnet restore
+
+      - name: Build solution
+        run: dotnet build --configuration Release --no-restore
